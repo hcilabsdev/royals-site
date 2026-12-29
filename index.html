@@ -9,6 +9,7 @@
       --bg: #FAF8F4;
       --card: #FFFFFF;
       --ink: #1C1C1E;
+      --accent: #D65A42;
       --muted: #6B6860;
       --border: rgba(28, 28, 30, 0.14);
     }
@@ -27,7 +28,7 @@
     }
     header {
       text-align: center;
-      margin-bottom: 40px;
+      margin-bottom: 36px;
     }
     .eyebrow {
       font-size: 12px;
@@ -50,13 +51,45 @@
     }
     .cta {
       display: inline-block;
-      background: var(--ink);
-      color: var(--bg);
+      background: var(--accent);
+      color: #FFFFFF;
       text-decoration: none;
       padding: 14px 28px;
       border-radius: 12px;
       font-weight: 600;
       font-size: 16px;
+    }
+    .cta-secondary {
+      display: inline-block;
+      background: var(--card);
+      color: var(--ink);
+      border: 1px solid var(--border);
+      text-decoration: none;
+      padding: 12px 22px;
+      border-radius: 12px;
+      font-weight: 600;
+      font-size: 15px;
+      margin-left: 8px;
+    }
+    .challenge-card {
+      display: none;
+      background: var(--card);
+      border: 2px solid var(--accent);
+      border-radius: 18px;
+      padding: 24px;
+      margin-bottom: 24px;
+      text-align: center;
+    }
+    .challenge-card h2 {
+      margin-top: 6px;
+      margin-bottom: 8px;
+    }
+    .challenge-actions {
+      margin-top: 18px;
+      display: flex;
+      gap: 10px;
+      justify-content: center;
+      flex-wrap: wrap;
     }
     .card {
       background: var(--card);
@@ -91,11 +124,21 @@
 </head>
 <body>
   <div class="wrap">
+    <section id="challenge-banner" class="challenge-card" aria-live="polite">
+      <div class="eyebrow" style="color: var(--accent);">Head-to-Head Board Challenge</div>
+      <h2 id="challenge-title">Play This Exact Royals Board</h2>
+      <p id="challenge-detail" class="tagline" style="font-size: 16px; margin-bottom: 0;"></p>
+      <div class="challenge-actions">
+        <a id="open-in-app-btn" class="cta" href="#">Open in Royals</a>
+        <a class="cta-secondary" href="https://apps.apple.com/app/id6852559946">Get Royals on App Store</a>
+      </div>
+    </section>
+
     <header>
       <div class="eyebrow">iPhone Logic Puzzle</div>
       <h1>Royals</h1>
       <p class="tagline">Place one crown in every row, column, and colored region — without letting any two crowns touch. Pure logic, 100% offline.</p>
-      <a class="cta" href="#">Download on the App Store</a>
+      <a class="cta" href="https://apps.apple.com/app/id6852559946">Download on the App Store</a>
     </header>
 
     <section class="card">
@@ -110,7 +153,7 @@
     <section class="card">
       <h2>Designed for Calm Daily Focus</h2>
       <ul>
-        <li><strong>Global Daily Challenge:</strong> Play the exact same board as players worldwide every day, with weekly difficulty scaling from 6×6 to 9×9.</li>
+        <li><strong>Global Daily Board:</strong> Play the exact same board as players worldwide every day, with weekly difficulty scaling from 6×6 to 9×9.</li>
         <li><strong>Smart Logic Hints:</strong> Stuck? Get a 1-line explanation of the next human-deducible step instead of a random reveal.</li>
         <li><strong>Tactile Controls:</strong> Smooth drag-to-mark X gestures, toggleable Auto-X helper, unlimited undo, and custom themes.</li>
       </ul>
@@ -124,5 +167,40 @@
       <p>&copy; 2026 HCI Labs. All rights reserved.</p>
     </footer>
   </div>
+
+  <script>
+    (function () {
+      var params = new URLSearchParams(window.location.search);
+      var code = params.get("c");
+      if (!code) return;
+      var parts = code.split("-");
+      if (parts.length < 3) return;
+      var diff = parts[0].toLowerCase();
+      var size = parseInt(parts[1], 10);
+      var seed = parts.slice(2).join("-").replace(/[^a-zA-Z0-9_]/g, "");
+      if (!seed || isNaN(size) || size < 5 || size > 9) return;
+
+      var diffLabel = diff.charAt(0).toUpperCase() + diff.slice(1);
+      var t = parseInt(params.get("t") || "0", 10);
+      var timeText = "";
+      if (!isNaN(t) && t > 0) {
+        var mins = Math.floor(t / 60);
+        var secs = String(t % 60).padStart(2, "0");
+        timeText = " Can you beat " + mins + ":" + secs + "?";
+      }
+
+      var deepLink = "royals://challenge?c=" + encodeURIComponent(diff + "-" + size + "-" + seed);
+      if (!isNaN(t) && t > 0) {
+        deepLink += "&t=" + t;
+      }
+
+      document.getElementById("challenge-title").textContent =
+        "Challenge: " + diffLabel + " (" + size + "×" + size + ") Board";
+      document.getElementById("challenge-detail").textContent =
+        "Open this exact Royals logic grid on your iPhone." + timeText;
+      document.getElementById("open-in-app-btn").href = deepLink;
+      document.getElementById("challenge-banner").style.display = "block";
+    })();
+  </script>
 </body>
 </html>
