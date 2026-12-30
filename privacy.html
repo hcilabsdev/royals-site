@@ -15,7 +15,7 @@
     * { box-sizing: border-box; }
     body {
       margin: 0;
-      font-family: -apple-system, BlinkMacSystemFont, "SF Pro Text", "Helvetica Neue", sans-serif;
+      font-family: -apple-system, BlinkMacSystemFont, "SF Pro Text", "Roboto", "Helvetica Neue", sans-serif;
       background: var(--bg);
       color: var(--ink);
       line-height: 1.65;
@@ -71,42 +71,47 @@
   <div class="wrap">
     <a class="back" href="index.html">&larr; Back to Royals</a>
     <h1>Privacy Policy</h1>
-    <p class="updated">Effective Date: December 26, 2026</p>
+    <p class="updated">Effective Date: December 30, 2026</p>
 
     <div class="card">
       <h2>1. Summary</h2>
-      <p>Royals is designed to be privacy-first. Puzzles are generated 100% locally on your device, and we do not require account registration or operate personal user-data servers.</p>
+      <p>Royals (for iOS and Android) is designed to be privacy-first. Puzzles are generated 100% locally on your device, and we do not require account registration or operate personal user-data servers.</p>
     </div>
 
     <div class="card">
       <h2>2. Data Stored Locally on Your Device</h2>
-      <p>Your gameplay progress, Daily Challenge streaks, solve times, theme selection, and settings are stored locally on your iPhone using Apple's standard local storage (<code>UserDefaults</code>). This data never leaves your device unless you opt into Apple services such as Game Center.</p>
+      <p>Your gameplay progress, Daily Challenge streaks, solve times, theme selection, and settings are stored locally on your device using platform-standard local storage (<code>UserDefaults</code> on iOS and <code>SharedPreferences</code> on Android). This data never leaves your device unless you opt into platform services such as Apple Game Center or Google Play Games Services, or enable device backups.</p>
     </div>
 
     <div class="card">
-      <h2>3. In-App Purchases (Apple StoreKit)</h2>
-      <p>Optional purchases (Royals Pro, Smart Hint Packs, and Theme Packs) are processed entirely by Apple via StoreKit. We never receive or store your payment card or Apple Account billing details.</p>
+      <h2>3. In-App Purchases (Apple StoreKit &amp; Google Play Billing)</h2>
+      <p>Optional one-time purchases (Royals Pro, Smart Hint Packs, Starter Pack, and Theme Packs) are processed entirely by Apple (StoreKit on iOS) or Google (Google Play Billing on Android). We never receive or store your payment card or store account billing details.</p>
     </div>
 
     <div class="card">
-      <h2>4. Advertising &amp; App Tracking Transparency</h2>
+      <h2>4. Advertising, Regional Consent (UMP) &amp; Ad Identifiers</h2>
       <p>The free version of Royals may display optional rewarded video ads and light, frequency-capped interstitial ads provided by Google AdMob. Royals Pro removes all forced interstitial ads permanently.</p>
-      <p>In accordance with Apple's App Tracking Transparency (ATT) framework and regional privacy regulations (including GDPR and CCPA), we request your permission before accessing advertising identifiers for personalized ads. If you decline tracking, only non-personalized ads may be shown. You can change your preference anytime in iOS <strong>Settings &rarr; Privacy &amp; Security &rarr; Tracking</strong>.</p>
+      <p>In accordance with Google's User Messaging Platform (UMP) for regional privacy regulations (including GDPR, UK GDPR, and US state privacy laws), as well as Apple's App Tracking Transparency (ATT) on iOS and Android's Advertising ID controls, we request consent before starting advertising personalization. On iOS, manage tracking anytime in <strong>Settings &rarr; Privacy &amp; Security &rarr; Tracking</strong>. On Android, reset or delete your Advertising ID anytime in <strong>Settings &rarr; Privacy &rarr; Ads</strong>. Where applicable, you can also update consent directly inside Royals under <strong>Settings &rarr; Manage Privacy Preferences</strong>.</p>
       <p>Learn more about how Google handles advertising data at <a href="https://policies.google.com/technologies/ads" rel="noopener noreferrer" target="_blank">Google's Advertising Privacy Policy</a>.</p>
     </div>
 
     <div class="card">
-      <h2>5. Apple Game Center</h2>
-      <p>If you choose to sign in to Apple Game Center, your solve times, best streak, and total solved counts may be submitted to Game Center leaderboards managed by Apple under <a href="https://www.apple.com/legal/privacy/" rel="noopener noreferrer" target="_blank">Apple's Privacy Policy</a>.</p>
+      <h2>5. Privacy-First Anonymous Product Analytics</h2>
+      <p>To understand aggregate gameplay health and feature usage (such as puzzle completion rates and store visits), Royals sends lightweight, strictly anonymous product events to <strong>PostHog</strong> (US Cloud) using a random, per-install hashed token. We disable user profiles, discard client IP addresses at ingestion, and never collect personal information, account IDs, or advertising identifiers in analytics.</p>
     </div>
 
     <div class="card">
-      <h2>6. Children's Privacy</h2>
+      <h2>6. Leaderboards (Apple Game Center &amp; Google Play Games)</h2>
+      <p>If you choose to sign in to Apple Game Center (iOS) or Google Play Games Services (Android), your solve times, best streak, and total solved counts may be submitted to leaderboards managed under <a href="https://www.apple.com/legal/privacy/" rel="noopener noreferrer" target="_blank">Apple's Privacy Policy</a> or <a href="https://policies.google.com/privacy" rel="noopener noreferrer" target="_blank">Google's Privacy Policy</a>.</p>
+    </div>
+
+    <div class="card">
+      <h2>7. Children's Privacy</h2>
       <p>Royals does not knowingly collect personal information from children under 13 (or the applicable age in your jurisdiction). If you believe personal information has been shared inadvertently, please contact us so we can address it promptly.</p>
     </div>
 
     <div class="card">
-      <h2>7. Contact</h2>
+      <h2>8. Contact</h2>
       <p>If you have questions about this Privacy Policy, please contact us at <a href="mailto:support@royals.hcilabs.com">support@royals.hcilabs.com</a>.</p>
     </div>
 
